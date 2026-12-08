@@ -4,6 +4,8 @@ Pytest configuration for PolicyEngine Australia tests.
 This file configures pytest to discover and run YAML-based policy tests.
 """
 
+from pathlib import Path
+
 import pytest
 import yaml
 import re
@@ -31,10 +33,10 @@ def normalize_input_values(value, period):
     return {period: value}
 
 
-def pytest_collect_file(parent, path):
+def pytest_collect_file(file_path: Path, parent):
     """Custom collector for YAML test files."""
-    if path.ext == ".yaml" and path.basename.startswith("test_"):
-        return YamlFile.from_parent(parent, fspath=path)
+    if file_path.suffix == ".yaml" and file_path.name.startswith("test_"):
+        return YamlFile.from_parent(parent, path=file_path)
 
 
 class YamlFile(pytest.File):

@@ -19,7 +19,7 @@ PolicyEngine Australia follows these key principles:
 ### 3. Continuous Integration
 - Automated testing on all pull requests
 - Code formatting with Black (79 chars)
-- Python 3.10-3.13 compatibility
+- Python 3.11-3.13 compatibility
 
 ### 4. Modern Python Tooling
 - `uv` for fast package management
@@ -29,7 +29,7 @@ PolicyEngine Australia follows these key principles:
 ## Setting Up Development Environment
 
 ### Prerequisites
-- Python 3.10 or higher (3.13 recommended)
+- Python 3.11 or higher (3.13 recommended)
 - Git
 - uv (recommended) or pip
 
@@ -223,16 +223,13 @@ from policyengine_au.model_api import *
 
 def increase_jobseeker_by_50(parameters):
     """Increase JobSeeker payment by $50 per fortnight."""
-    
+
     # Modify parameter
     p = parameters.gov.dss.jobseeker.payment_rates
-    
+
     # Increase all rates by $50
-    p.single.no_children.update(
-        value=lambda v: v + 50,
-        period="2024-01-01"
-    )
-    
+    p.single.no_children.update(value=lambda v: v + 50, period="2024-01-01")
+
     return parameters
 
 
@@ -240,7 +237,7 @@ def increase_jobseeker_by_50(parameters):
 increase_jobseeker_reform = Reform(
     name="Increase JobSeeker by $50",
     parameter_reforms=[increase_jobseeker_by_50],
-    country_id="au"
+    country_id="au",
 )
 ```
 
@@ -250,10 +247,8 @@ increase_jobseeker_reform = Reform(
 def test_jobseeker_reform():
     # Apply reform to system
     baseline = AustralianTaxBenefitSystem()
-    reformed = AustralianTaxBenefitSystem(
-        reform=increase_jobseeker_reform
-    )
-    
+    reformed = AustralianTaxBenefitSystem(reform=increase_jobseeker_reform)
+
     # Compare results
     # ... test implementation
 ```
@@ -281,7 +276,7 @@ open docs/_build/index.html
 
 ### Pull Request Checks
 1. **Formatting**: Black and linecheck
-2. **Tests**: All Python versions (3.10-3.13)
+2. **Tests**: All Python versions (3.11-3.13)
 3. **Coverage**: Maintained above threshold
 4. **Documentation**: Builds successfully
 

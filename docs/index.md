@@ -35,24 +35,12 @@ system = AustralianTaxBenefitSystem()
 
 # Define a household
 situation = {
-    "people": {
-        "person1": {
-            "age": {"2024": 35},
-            "employment_income": {"2024": 80000}
-        }
-    },
-    "households": {
-        "household": {
-            "members": ["person1"]
-        }
-    }
+    "people": {"person1": {"age": {"2024": 35}, "employment_income": {"2024": 80000}}},
+    "households": {"household": {"members": ["person1"]}},
 }
 
 # Run simulation
-simulation = Simulation(
-    tax_benefit_system=system,
-    situation=situation
-)
+simulation = Simulation(tax_benefit_system=system, situation=situation)
 
 # Calculate income tax
 income_tax = simulation.calculate("income_tax", "2024")
