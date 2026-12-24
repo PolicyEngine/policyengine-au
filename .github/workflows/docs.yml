@@ -36,9 +36,11 @@ jobs:
           uv pip install --system -e .[dev]
       
       - name: Build documentation
+        env:
+          BASE_URL: /policyengine-au
         run: |
           cd docs
-          uv run jupyter book build .
+          uv run jupyter book build --html
           # Add .nojekyll to prevent Jekyll processing
           touch _build/html/.nojekyll
       

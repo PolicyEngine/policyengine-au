@@ -81,8 +81,15 @@ jobs:
           uv pip install --system -e .[dev]
       
       - name: Build documentation
+        env:
+          BASE_URL: /policyengine-au
         run: |
-          myst build docs --html
+          cd docs
+          uv run jupyter book build --html
+          if [ ! -f _build/html/index.html ]; then
+            echo "::error::No HTML was built in docs/_build/html"
+            exit 1
+          fi
 
   yaml-tests:
     name: YAML Policy Tests
