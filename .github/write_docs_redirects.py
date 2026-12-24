@@ -3,6 +3,10 @@
 The pages used to be published as <name>.html and now live at <name>/. Run this
 after the HTML build and before the upload:
     python .github/write_docs_redirects.py docs/_build/html
+
+Each redirect is <name>.html/index.html, a folder with the old name. As a plain
+file <name>.html, GitHub Pages would also serve it for /<name>, the address that
+the site's own menu and search links use.
 """
 
 import sys
@@ -33,13 +37,14 @@ TEMPLATE = """<!doctype html>
 def write_redirects(html):
     for name, title in MOVED_PAGES.items():
         address = f"/policyengine-au/{name}/"
-        old = html / f"{name}.html"
+        old = html / f"{name}.html" / "index.html"
         try:
-            # "x" refuses to open a file that the build already made.
+            # Both lines raise FileExistsError for a file that the build made.
+            old.parent.mkdir(exist_ok=True)
             with old.open("x", encoding="utf-8") as file:
                 file.write(TEMPLATE.format(title=title, address=address, site=SITE))
         except FileExistsError:
-            print(f"{old} already exists, so it was left alone")
+            print(f"{old.parent} already exists, so it was left alone")
         else:
             print(f"{old} redirects to {address}")
 
