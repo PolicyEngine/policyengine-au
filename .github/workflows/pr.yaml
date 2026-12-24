@@ -91,6 +91,15 @@ jobs:
             exit 1
           fi
 
+      - name: Check redirects from the old page addresses
+        run: |
+          python .github/check_docs.py redirects docs/_build/html
+
+      - name: Check links between documentation pages
+        if: ${{ !cancelled() }}
+        run: |
+          python .github/check_docs.py links docs
+
   yaml-tests:
     name: YAML Policy Tests
     runs-on: ubuntu-latest
