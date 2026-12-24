@@ -49,11 +49,9 @@ print(f"Income tax: ${income_tax[0]:,.2f}")
 
 ## Documentation Structure
 
-- **[Overview](overview.md)**: Understanding the Australian tax-benefit system
 - **[Tax Programs](tax-programs.md)**: Detailed documentation of tax calculations
 - **[Benefit Programs](benefit-programs.md)**: Social security and family assistance
 - **[Developer Guide](developer-guide.md)**: Contributing and extending the model
-- **[API Reference](api-reference.md)**: Technical documentation
 
 ## Contributing
 

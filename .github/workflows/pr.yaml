@@ -91,6 +91,10 @@ jobs:
             exit 1
           fi
 
+      - name: Write redirects from the old page addresses
+        run: |
+          python .github/write_docs_redirects.py docs/_build/html
+
       - name: Check redirects from the old page addresses
         run: |
           python .github/check_docs.py redirects docs/_build/html
