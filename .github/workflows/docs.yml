@@ -43,6 +43,10 @@ jobs:
           uv run jupyter book build --html
           # Add .nojekyll to prevent Jekyll processing
           touch _build/html/.nojekyll
+
+      - name: Write redirects from the old page addresses
+        run: |
+          python .github/write_docs_redirects.py docs/_build/html
       
       - name: Setup Pages
         uses: actions/configure-pages@v6
