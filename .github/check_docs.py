@@ -58,13 +58,21 @@ class RedirectParser(HTMLParser):
 
 
 def check_redirects(html):
-    """Every old address must lead to a page that the build made."""
+    """Every old address must lead to a page that the build made.
+
+    The redirect for <name>.html is a folder with that name. As a plain file,
+    GitHub Pages would also serve it for /<name>, the address that the site's own
+    menu and search links use, in place of its redirect to /<name>/.
+    """
     problems = []
+    for file in sorted(html.rglob("*.html")):
+        if file.is_file() and file.with_suffix("").is_dir():
+            problems.append(f"{file} is a file beside the folder {file.stem}/")
     for name in MOVED_PAGES:
         address = f"/policyengine-au/{name}/"
         if not (html / name / "index.html").is_file():
             problems.append(f"{address} has no page: {html / name}/index.html")
-        old = html / f"{name}.html"
+        old = html / f"{name}.html" / "index.html"
         if not old.is_file():
             problems.append(f"{old} does not exist")
             continue
